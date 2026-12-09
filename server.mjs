@@ -2,6 +2,16 @@ import express from 'express'
 import { MongoClient } from 'mongodb'
 import { randomUUID } from 'node:crypto'
 import { crops, stages, kinds, validRecord } from './api.mjs'
+import { readFileSync } from 'node:fs'
+const samples = JSON.parse(readFileSync(new URL('./sample-farm.json', import.meta.url), 'utf8'))
+let seedPromise
+async function seedSamples(database) {
+  for (const [kind, records] of Object.entries(samples)) {
+    await database.collection(kind).bulkWrite(records.map(({id, ...record}) => ({
+      updateOne: {filter: {_id:id}, update: {$setOnInsert:{record}}, upsert:true}
+    })))
+  }
+}
 let client
 let db
 const app = express()
@@ -12,11 +22,18 @@ app.use('/api', (req,res,next) => {
   next()
 }, express.json({limit:'8kb'}))
 app.use('/api', async (req,res,next) => {
-  if (!process.env.MONGODB_URI) return res.status(503).send('Set MONGODB_URI in the Vercel project settings.')
+  if (!process.env.MONGODB_URI) {
+    if (req.method === 'GET' && req.path === '/farm') {
+      return res.json({crops,stages,kinds,...samples,sampleOnly:true})
+    }
+    return res.status(503).send('Sample preview is read-only. Connect MongoDB to save records.')
+  }
   try {
     client ??= new MongoClient(process.env.MONGODB_URI,{maxPoolSize:5,serverSelectionTimeoutMS:8000})
     await client.connect()
     db = client.db('fieldbook')
+    seedPromise ??= seedSamples(db).catch(error => { seedPromise = undefined; throw error })
+    await seedPromise
     next()
   } catch {
     res.status(503).send('MongoDB connection unavailable.')
@@ -47,3 +64,4 @@ app.put('/api/plans/:id', async (req,res) => {
 
 app.get('/',(req,res)=>res.redirect('/index.html'))
 export default app
+

@@ -1,0 +1,106 @@
+{
+  "plans": [
+    {
+      "id": "sample-plan-1",
+      "field": "Neem Terrace",
+      "crop": "Wheat",
+      "area": 2.4,
+      "soil": "Loam",
+      "season": "Rabi",
+      "sow": "2026-11-15",
+      "irrigate": "2026-12-12",
+      "stage": "Growing"
+    },
+    {
+      "id": "sample-plan-2",
+      "field": "Canal Bend",
+      "crop": "Chickpea",
+      "area": 1.8,
+      "soil": "Loam",
+      "season": "Rabi",
+      "sow": "2026-11-22",
+      "irrigate": "2026-12-18",
+      "stage": "Sown"
+    },
+    {
+      "id": "sample-plan-3",
+      "field": "Hillridge",
+      "crop": "Mustard",
+      "area": 1.2,
+      "soil": "Sandy loam",
+      "season": "Rabi",
+      "sow": "2026-11-03",
+      "irrigate": "2026-12-11",
+      "stage": "Growing"
+    },
+    {
+      "id": "sample-plan-4",
+      "field": "Lowland Plot",
+      "crop": "Rice",
+      "area": 2.7,
+      "soil": "Clay",
+      "season": "Kharif",
+      "sow": "2026-07-02",
+      "irrigate": "2026-10-08",
+      "stage": "Harvested"
+    },
+    {
+      "id": "sample-plan-5",
+      "field": "Orchard Edge",
+      "crop": "Maize",
+      "area": 1.5,
+      "soil": "Loam",
+      "season": "Kharif",
+      "sow": "2026-06-20",
+      "irrigate": "2026-09-09",
+      "stage": "Harvested"
+    }
+  ],
+  "logs": [
+    {
+      "id": "sample-log-1",
+      "field": "Neem Terrace",
+      "activity": "Seed purchase",
+      "date": "2026-11-13",
+      "cost": 4800,
+      "quantity": 200,
+      "note": "Wheat seed for the terrace plot."
+    },
+    {
+      "id": "sample-log-2",
+      "field": "Canal Bend",
+      "activity": "Sowing",
+      "date": "2026-11-22",
+      "cost": 1500,
+      "quantity": 0,
+      "note": "Hired a drill for chickpea sowing."
+    },
+    {
+      "id": "sample-log-3",
+      "field": "Hillridge",
+      "activity": "Scouting",
+      "date": "2026-12-05",
+      "cost": 300,
+      "quantity": 0,
+      "note": "Checked mustard leaves for aphids."
+    },
+    {
+      "id": "sample-log-4",
+      "field": "Lowland Plot",
+      "activity": "Harvest",
+      "date": "2026-11-16",
+      "cost": 6200,
+      "quantity": 0,
+      "note": "Combine hire for the rice harvest."
+    },
+    {
+      "id": "sample-log-5",
+      "field": "Orchard Edge",
+      "activity": "Fertilizer purchase",
+      "date": "2026-07-06",
+      "cost": 2250,
+      "quantity": 90,
+      "note": "Purchased fertilizer for the maize plot."
+    }
+  ]
+}
